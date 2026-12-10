@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IHC - Área do Aluno</title>
+
+    <link rel="stylesheet" href="style.css?v=fix6">
+    <script src="script.js?v=fix6" defer></script>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Área do Aluno</h1>
+
+        <div id="conexao"
+             class="status-conexao offline"
+             role="status">
+
+            <span class="indicador"></span>
+            <span id="conexao-texto">OFFLINE</span>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- INFORMAÇÕES DA AULA -->
+
+        <section class="card">
+
+            <div class="titulo">
+
+                <h2 id="materia">Aguardando aula</h2>
+
+                <div id="status-aula"
+                     class="status-aula aguardando"
+                     role="status">
+
+                    <span class="indicador"></span>
+                    <span id="status-texto">AGUARDANDO</span>
+
+                </div>
+
+            </div>
+
+            <p id="professor">
+                Professor: não informado
+            </p>
+
+            <p id="modo">
+                Nenhuma aula iniciada
+            </p>
+
+        </section>
+
+
+        <!-- LEGENDAS -->
+
+        <section class="card">
+
+            <div class="titulo">
+
+                <h2>Legendas em tempo real</h2>
+
+                <div class="acoes">
+
+                    <button id="diminuir"
+                            aria-label="Diminuir fonte">
+                        A-
+                    </button>
+
+                    <button id="aumentar"
+                            aria-label="Aumentar fonte">
+                        A+
+                    </button>
+
+                    <button id="contraste"
+                            aria-pressed="false">
+                        Alto contraste
+                    </button>
+
+                    <button id="rolagem"
+                            aria-pressed="true">
+                        Rolagem automática
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="status-transcricao"
+                 class="status-transcricao inativo">
+
+                <span class="indicador"></span>
+
+                <span id="transcricao-texto">
+                    Aguardando início da aula
+                </span>
+
+            </div>
+
+            <div id="legendas"
+                 role="log"
+                 aria-live="polite"
+                 tabindex="0">
+
+                Aguardando início da transcrição...
+
+            </div>
+
+        </section>
+
+
+        <!-- RESUMO -->
+
+        <section class="card">
+
+            <h2>Resumo da aula</h2>
+
+            <p id="resumo" role="status">
+
+                O resumo será disponibilizado
+                após a finalização da aula.
+
+            </p>
+
+            <a id="pdf" hidden>
+                Baixar PDF
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        Sistema de acessibilidade educacional
+
+    </footer>
+
+</body>
+</html>

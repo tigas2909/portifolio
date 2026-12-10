@@ -1,0 +1,315 @@
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>IHC - Área do Professor</title>
+
+        <link rel="stylesheet" href="style.css">
+        <script type="module" src="script.js?v=fix3"></script>
+    </head>
+
+    <body>
+
+
+
+        <header>
+            <div class="cabecario">
+
+                <div class="c1">
+                    <h1>Sistema IHC</h1>
+                    <p>Painel do professor</p>
+                </div>
+
+                <div class="c2">
+                    <h3>Status da aula:</h3>
+
+                    <div id="status" class="inativo" role="status">
+                        Inativo
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Gerenciamento da aula -->
+
+            <section class="aula form card1">
+
+                <div class="titulo">
+                    <h2>Gerenciamento da aula</h2>
+                    <p>Informe os dados para iniciar uma nova aula.</p>
+                </div>
+
+                <form id="form-aula">
+
+                    <div class="campos">
+
+                        <div class="label">
+                            <label for="professor">Professor</label>
+
+                            <input
+                                type="text"
+                                name="professor"
+                                id="professor"
+                                placeholder="Nome do professor"
+                                required
+                            >
+                        </div>
+
+                        <div class="label">
+                            <label for="materia">Matéria</label>
+
+                            <input
+                                type="text"
+                                name="materia"
+                                id="materia"
+                                placeholder="Nome da matéria"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="btn">
+
+                        <button
+                            type="submit"
+                            class="card2"
+                            id="iniciar-aula"
+                        >
+                            Iniciar aula
+                        </button>
+
+                        <button
+                            type="button"
+                            class="card3"
+                            id="finalizar-aula"
+                        >
+                            Finalizar aula
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Funções do sistema -->
+
+            <section class="funcoes card1">
+
+                <div class="titulo">
+                    <h2>Funções da aula</h2>
+                    <p>Gerencie as diferentes modalidades de transcrição.</p>
+                </div>
+
+                <div class="funcoes-grid">
+
+                    <div class="funcao">
+
+                        <h3>Tarefa</h3>
+
+                        <p>Registre atividades e exercícios.</p>
+
+                        <div class="btn">
+
+                            <button
+                                type="button"
+                                class="card2"
+                                id="iniciar-tarefa"
+                                data-comando="iniciar tarefa"
+                            >
+                                Ativar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="card3"
+                                id="finalizar-tarefa"
+                                data-comando="finalizar tarefa"
+                            >
+                                Finalizar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="funcao">
+
+                        <h3>Trabalho</h3>
+
+                        <p>Registre orientações de trabalhos.</p>
+
+                        <div class="btn">
+
+                            <button
+                                type="button"
+                                class="card2"
+                                id="iniciar-trabalho"
+                                data-comando="iniciar trabalho"
+                            >
+                                Ativar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="card3"
+                                id="finalizar-trabalho"
+                                data-comando="finalizar trabalho"
+                            >
+                                Finalizar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="funcao">
+
+                        <h3>Destaque</h3>
+
+                        <p>Destaque informações importantes.</p>
+
+                        <div class="btn">
+
+                            <button
+                                type="button"
+                                class="card2"
+                                id="iniciar-destaque"
+                                data-comando="iniciar destaque"
+                            >
+                                Ativar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="card3"
+                                id="finalizar-destaque"
+                                data-comando="finalizar destaque"
+                            >
+                                Finalizar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Legendas -->
+
+            <section class="legenda card1">
+
+                <div class="titulo">
+                    <h2>Transcrição em tempo real</h2>
+                    <p>Acompanhe as legendas capturadas pelo sistema.</p>
+                </div>
+
+                <h3 class="subtitulo">Legenda atual</h3>
+
+                <div
+                    class="legenda-atual"
+                    id="legenda-atual"
+                    aria-live="polite"
+                >
+                    Aguardando transcrição...
+                </div>
+
+                <h3 class="subtitulo">Histórico de legendas</h3>
+
+                <div
+                    class="historico-legenda"
+                    id="historico-legenda"
+                    role="log"
+                    aria-live="polite"
+                >
+
+                    <!-- Exemplo de legenda -->
+
+                    <div class="card4">
+
+                        <div class="tipo normal">
+                            Normal
+                        </div>
+
+                        <div class="lgd">
+                            Nenhuma legenda registrada.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Legenda manual -->
+
+            <section class="adicionar-legenda-manual card1">
+
+                <div class="titulo">
+                    <h2>Adicionar legenda manual</h2>
+                    <p>Insira informações diretamente na transcrição.</p>
+                </div>
+
+                <form id="form-legenda">
+
+                    <label for="legenda-manual">
+                        Texto da legenda
+                    </label>
+
+                    <div class="campo-legenda">
+
+                        <input
+                            type="text"
+                            id="legenda-manual"
+                            name="legenda"
+                            placeholder="Digite uma legenda..."
+                            required
+                        >
+
+                        <button type="submit" class="card2">
+                            Adicionar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+            <section>
+                <h2>Microfone</h2>
+
+                <p id="statusAudio">Microfone desativado</p>
+
+                <button type="button" id="iniciarAudio">
+                    Iniciar gravação
+                </button>
+
+                <button type="button" id="pararAudio">
+                    Parar gravação
+                </button>
+
+                
+            </section>
+
+            
+
+        </main>
+
+        <footer>
+
+            <p>Sistema de Acessibilidade Educacional</p>
+
+            <span>
+                Trabalho de Interação Humano-Computador | IFPR
+            </span>
+
+        </footer>
+
+    </body>
+    </html>

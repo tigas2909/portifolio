@@ -1,0 +1,60 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+arquivos/emails/
+arquivos/resumo/
+arquivos/resumo_pdf/
+arquivos/transcricoes/
+
+aruivos/emails/
+aruivos/resumo/
+aruivos/resumo_pdf/
+aruivos/transcricoes/
+/chave_web.txt
+robo/security/certificados/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Modelos
+modelos/
+
+# Arquivos compactados
+*.zip
+
+# Segurança
+.env
+*.pem
+*.key
+certificados/
+chave_web.txt
+emails.txt
+
+# Arquivos gerados
+**/transcricoes/
+**/resumo/
+**/resumo_pdf/
+
+# Ambientes virtuais adicionais
+.venv*/
+
+# Arquivos de testes
+teste.wav
+voz.wav
+tatus
+
+# Logs
+*.log
+
+# Credenciais adicionais
+.env.*
+!.example.env
+!.exemple.env
+!.env.example

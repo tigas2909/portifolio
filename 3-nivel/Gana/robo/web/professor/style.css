@@ -1,0 +1,640 @@
+:root {
+    --fundo: #f1f5f9;
+    --superficie: #ffffff;
+
+    --primaria: #0f172a;
+    --secundaria: #1e293b;
+
+    --texto: #1e293b;
+    --texto-secundario: #64748b;
+
+    --borda: #e2e8f0;
+
+    --verde: #15803d;
+    --verde-hover: #166534;
+    --verde-claro: #dcfce7;
+
+    --vermelho: #b91c1c;
+    --vermelho-hover: #991b1b;
+    --vermelho-claro: #fee2e2;
+
+    --azul: #2563eb;
+    --azul-claro: #dbeafe;
+
+    --sombra: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+    --raio: 12px;
+}
+
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--fundo);
+    color: var(--texto);
+
+    line-height: 1.5;
+}
+
+button,
+input {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+header {
+    background: var(--primaria);
+    color: white;
+
+    border-bottom: 4px solid var(--azul);
+}
+
+.cabecario {
+    max-width: 1400px;
+
+    margin: auto;
+    padding: 24px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.c1 h1 {
+    font-size: 26px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+.c1 p {
+    color: #94a3b8;
+    font-size: 14px;
+
+    margin-top: 4px;
+}
+
+.c2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.c2 h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+
+/* ========================================
+   STATUS
+======================================== */
+
+.ativo,
+.inativo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 100px;
+    padding: 8px 16px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ativo {
+    background: var(--verde-claro);
+    color: var(--verde-hover);
+}
+
+.inativo {
+    background: var(--vermelho-claro);
+    color: var(--vermelho-hover);
+}
+
+.ativo::before,
+.inativo::before {
+    content: "";
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+
+/* ========================================
+   CONTEÚDO PRINCIPAL
+======================================== */
+
+main {
+    width: 100%;
+    max-width: 1400px;
+
+    flex: 1;
+
+    margin: 30px auto;
+    padding: 0 30px;
+
+    display: grid;
+    gap: 24px;
+}
+
+
+/* ========================================
+   CARDS
+======================================== */
+
+.card1 {
+    background: var(--superficie);
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    padding: 26px;
+
+    box-shadow: var(--sombra);
+}
+
+.titulo {
+    margin-bottom: 24px;
+}
+
+.titulo h2 {
+    font-size: 21px;
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.titulo p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.subtitulo {
+    font-size: 15px;
+
+    margin: 20px 0 12px;
+}
+
+
+/* ========================================
+   FORMULÁRIOS
+======================================== */
+
+.campos {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.label {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background: #f8fafc;
+    color: var(--texto);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    border-color: var(--azul);
+    background: white;
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.btn {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card2,
+.card3 {
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    color: white;
+
+    font-weight: 600;
+    font-size: 14px;
+
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.card2 {
+    background: var(--verde);
+}
+
+.card2:hover {
+    background: var(--verde-hover);
+}
+
+.card3 {
+    background: var(--vermelho);
+}
+
+.card3:hover {
+    background: var(--vermelho-hover);
+}
+
+.card2:active,
+.card3:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* ========================================
+   FUNÇÕES DA AULA
+======================================== */
+
+.funcoes-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.funcao {
+    display: flex;
+    flex-direction: column;
+
+    background: #f8fafc;
+
+    padding: 20px;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.funcao h3 {
+    font-size: 18px;
+
+    margin-bottom: 6px;
+}
+
+.funcao p {
+    font-size: 13px;
+    color: var(--texto-secundario);
+
+    margin-bottom: 20px;
+}
+
+.funcao .btn {
+    margin-top: auto;
+}
+
+.funcao button {
+    flex: 1;
+}
+
+
+/* ========================================
+   LEGENDA ATUAL
+======================================== */
+
+.legenda-atual {
+    min-height: 180px;
+
+    padding: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primaria);
+
+    border: 1px solid var(--secundaria);
+    border-radius: 10px;
+
+    color: white;
+
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+
+    line-height: 1.6;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   HISTÓRICO DE LEGENDAS
+======================================== */
+
+.historico-legenda {
+    min-height: 200px;
+    max-height: 350px;
+
+    overflow-y: auto;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    padding: 15px;
+}
+
+.card4 {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-left: 4px solid #94a3b8;
+    border-radius: 8px;
+
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.card4:last-child {
+    margin-bottom: 0;
+}
+
+.tipo {
+    width: fit-content;
+
+    padding: 4px 12px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tipo.normal {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.tipo.tarefa {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.tipo.trabalho {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.tipo.destaque {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.card4:has(.tipo.tarefa) {
+    border-left-color: #2563eb;
+}
+
+.card4:has(.tipo.trabalho) {
+    border-left-color: #7c3aed;
+}
+
+.card4:has(.tipo.destaque) {
+    border-left-color: #d97706;
+}
+
+.lgd {
+    font-size: 16px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   LEGENDA MANUAL
+======================================== */
+
+.campo-legenda {
+    display: flex;
+    align-items: stretch;
+
+    gap: 12px;
+}
+
+.campo-legenda input {
+    flex: 1;
+}
+
+.campo-legenda button {
+    min-width: 120px;
+}
+
+
+/* ========================================
+   BARRA DE ROLAGEM
+======================================== */
+
+.historico-legenda::-webkit-scrollbar {
+    width: 8px;
+}
+
+.historico-legenda::-webkit-scrollbar-track {
+    background: #e2e8f0;
+
+    border-radius: 10px;
+}
+
+.historico-legenda::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+footer {
+    padding: 25px;
+
+    background: var(--primaria);
+
+    text-align: center;
+
+    color: #cbd5e1;
+}
+
+footer p {
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+footer span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .funcoes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .cabecario {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 20px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 15px;
+
+        gap: 16px;
+    }
+
+    .card1 {
+        padding: 18px;
+    }
+
+    .campos,
+    .funcoes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn button {
+        flex: 1;
+    }
+
+    .campo-legenda {
+        flex-direction: column;
+    }
+
+    .legenda-atual {
+        padding: 20px;
+
+        min-height: 150px;
+    }
+
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

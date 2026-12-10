@@ -1,0 +1,410 @@
+/* ==================== CONFIGURAÇÕES ==================== */
+
+:root {
+    --fundo: #f1f5f9;
+    --card: #ffffff;
+    --texto: #1e293b;
+    --texto-secundario: #64748b;
+    --principal: #2563eb;
+    --borda: #cbd5e1;
+    --cabecalho: #0f172a;
+
+    --online: #15803d;
+    --offline: #dc2626;
+    --aguardando: #a16207;
+    --processando: #2563eb;
+
+    --fundo-online: #dcfce7;
+    --fundo-offline: #fee2e2;
+    --fundo-aguardando: #fef3c7;
+
+    --velocidade-animacao: 1.5s;
+}
+
+
+/* ==================== CONFIGURAÇÕES GERAIS ==================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+
+/* ==================== CABEÇALHO ==================== */
+
+header {
+    background: var(--cabecalho);
+    color: white;
+
+    padding: 20px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+
+/* ==================== CONTEÚDO ==================== */
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--card);
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.titulo h2 {
+    margin: 0;
+}
+
+
+/* ==================== INDICADORES ==================== */
+
+.status-conexao,
+.status-aula,
+.status-transcricao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-conexao,
+.status-aula {
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.indicador {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: currentColor;
+}
+
+
+/* ==================== STATUS ONLINE ==================== */
+
+.online {
+    color: var(--online);
+    background: var(--fundo-online);
+}
+
+
+/* ==================== STATUS OFFLINE ==================== */
+
+.offline {
+    color: var(--offline);
+    background: var(--fundo-offline);
+}
+
+
+/* ==================== STATUS AGUARDANDO ==================== */
+
+.aguardando {
+    color: var(--aguardando);
+    background: var(--fundo-aguardando);
+}
+
+
+/* ==================== TRANSCRIÇÃO ==================== */
+
+.status-transcricao {
+    margin-top: 20px;
+    padding: 8px 0;
+}
+
+.status-transcricao.ativo {
+    color: var(--online);
+}
+
+.status-transcricao.inativo {
+    color: var(--texto-secundario);
+}
+
+.status-transcricao.ativo .indicador {
+    animation: pulsar var(--velocidade-animacao) infinite;
+}
+
+.status-aula.online .indicador {
+    animation: pulsar var(--velocidade-animacao) infinite;
+}
+
+@keyframes pulsar {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+
+/* ==================== MODOS DA AULA ==================== */
+
+#modo {
+    display: inline-block;
+
+    padding: 6px 12px;
+    border-radius: 6px;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    color: var(--texto-secundario);
+    background: var(--fundo);
+}
+
+#modo.aula {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+#modo.tarefa {
+    color: #a16207;
+    background: #fef3c7;
+}
+
+#modo.trabalho {
+    color: #7e22ce;
+    background: #f3e8ff;
+}
+
+#modo.destaque {
+    color: #be123c;
+    background: #ffe4e6;
+}
+
+
+/* ==================== BOTÕES ==================== */
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+button {
+    background: var(--principal);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 12px 16px;
+
+    cursor: pointer;
+    font-size: 15px;
+
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    filter: brightness(0.9);
+}
+
+button:focus-visible,
+#legendas:focus-visible,
+#pdf:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+
+
+/* ==================== PAINEL DE LEGENDAS ==================== */
+
+#legendas {
+    min-height: 300px;
+    max-height: 500px;
+
+    overflow-y: auto;
+
+    margin-top: 10px;
+    padding: 20px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    font-size: 24px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+#legendas p {
+    margin: 0 0 16px 0;
+}
+
+.legenda-definitiva {
+    color: var(--texto);
+}
+
+.legenda-parcial {
+    color: var(--texto-secundario);
+
+    border-left: 3px solid var(--principal);
+
+    padding-left: 12px;
+}
+
+
+/* ==================== RESUMO E PDF ==================== */
+
+#pdf {
+    background: var(--principal);
+    color: white;
+
+    text-decoration: none;
+
+    padding: 12px 18px;
+    border-radius: 6px;
+}
+
+#pdf:not([hidden]) {
+    display: inline-block;
+}
+
+#pdf[hidden] {
+    display: none;
+}
+
+
+/* ==================== RODAPÉ ==================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+
+/* ==================== ALTO CONTRASTE ==================== */
+
+body.alto-contraste {
+    --fundo: #000000;
+    --card: #111111;
+    --texto: #ffffff;
+    --texto-secundario: #ffffff;
+    --borda: #ffffff;
+    --principal: #ffff00;
+    --cabecalho: #000000;
+
+    --online: #00ff00;
+    --offline: #ff8080;
+    --aguardando: #ffff00;
+
+    --fundo-online: #000000;
+    --fundo-offline: #000000;
+    --fundo-aguardando: #000000;
+}
+
+body.alto-contraste button,
+body.alto-contraste #pdf {
+    color: black;
+}
+
+body.alto-contraste .status-aula,
+body.alto-contraste .status-conexao {
+    border: 1px solid currentColor;
+}
+
+body.alto-contraste #modo {
+    color: yellow;
+    background: black;
+    border: 1px solid yellow;
+}
+
+
+/* ==================== RESPONSIVIDADE ==================== */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 0 10px;
+        margin-top: 15px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .acoes {
+        width: 100%;
+    }
+
+    .acoes button {
+        flex: 1;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    #legendas {
+        padding: 12px;
+    }
+}
+
+
+/* ==================== ACESSIBILIDADE ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
