@@ -65,6 +65,7 @@ O nível de detalhamento deve ser compatível com a complexidade da implementaç
 |---|---|---|---|
 | [Loja Virtual](./trabalho/) | Sistema web com cadastro de usuários, autenticação, catálogo de produtos, carrinho de compras, pedidos e gerenciamento de estoque. | Java 17, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Thymeleaf e MySQL | Acadêmico |
 | [Fluxo](./Fluxo/) | Sistema de controle financeiro desenvolvido para pessoas que não têm familiaridade com finanças ou preferem uma alternativa mais simples às planilhas do Excel. | PHP 8, Vue.js e MySQL | Versão beta |
+| [Gana](./Gana/) | Sistema de acessibilidade educacional voltado a pessoas com deficiência auditiva ou dificuldades de aprendizagem, oferecendo legendagem em tempo real, geração de resumos por inteligência artificial e distribuição do conteúdo das aulas em PDF por e-mail. | Python, FastAPI, WebSocket, Vosk, Gemini, JavaScript, PHP, MySQL, Cloudflare Tunnel e Debian ARM64 | Acadêmico — Protótipo funcional |
 
 ## Considerações finais
 
